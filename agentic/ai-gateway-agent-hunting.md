@@ -1,9 +1,8 @@
 # Azure AI Gateway Telemetry Hunting Queries
 
-KQL and sample results copied from the original [Hunting Azure AI Gateway Telemetry post](/posts/azure-ai-gateway-telemetry-kql-otelspans-tokens-client-ip/). The full end-to-end run query is included here with its sample output, as well as the supporting queries in the same order as the post.
+KQL and sample results reference from the blog post [Hunting Azure AI Gateway Telemetry post](https://pisinger.github.io/posts/azure-ai-gateway-telemetry-kql-hunting/). The full end-to-end run query is included here with its sample output, as well as the supporting queries in the same order as the post.
 
 Run these workspace-table queries in the Log Analytics workspace linked to the Application Insights resource that receives the gateway observability stream. Application Insights Logs uses view names and does not recognize workspace tables such as `OTelSpans`. From Sentinel, prefix a table with `workspace("<linked-workspace-name>").` when querying another workspace. A diagnostic setting does not forward the gateway's `OTelSpans`, `OTelLogs` or `OTelEvents`, nor `AppGenAIContent`.
-
 
 ## Workspace table inventory
 
