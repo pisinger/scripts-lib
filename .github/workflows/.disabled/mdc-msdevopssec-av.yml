@@ -21,10 +21,10 @@ jobs:
     steps:
     
     # Checkout your code repository to scan
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
 
     # setup dotnet
-    - uses: actions/setup-dotnet@v1
+    - uses: actions/setup-dotnet@v6
       with:
         dotnet-version: |
           8.0.x
@@ -38,13 +38,13 @@ jobs:
 
     # Upload alerts to the Security tab
     - name: Upload alerts to Security tab
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: ${{ steps.msdo.outputs.sarifFile }}
 
     # Upload alerts file as a workflow artifact
     - name: Upload alerts file as a workflow artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:  
         name: alerts
         path: ${{ steps.msdo.outputs.sarifFile }}
